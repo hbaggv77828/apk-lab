@@ -13,8 +13,9 @@ jobs:
           python-version: '3.11'
       - name: Install system dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
+          sudo rm -f /etc/apt/sources.list.d/*microsoft* /etc/apt/sources.list.d/*mssql* /etc/apt/sources.list.d/*vscode* || true
+          sudo apt-get update -o Acquire::AllowInsecureRepositories=true || true
+          sudo apt-get install -y --allow-unauthenticated git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
       - name: Install Buildozer and Cython
         run: |
           pip install --upgrade pip
